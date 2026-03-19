@@ -1,0 +1,7 @@
+body{
+    background-color: #f0ebe3;
+    color:aqua;
+    font-size: large;
+    display:flex;
+    flex-direction: row;
+}

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Simple CRUD Items</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <h1>Tasks</h1>
+
+      <form id="item-form">
+        <input
+          type="text"
+          id="item-name"
+          name="name"
+          placeholder="Enter task name"
+          autocomplete="off"
+          required
+        />
+        <button type="submit">Add Task</button>
+      </form>
+
+      <button id="get-tasks" type="button">Get Tasks</button>
+
+      <p id="message" class="message"></p>
+
+      <ul id="items-list" class="items-list"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+  </html>
+

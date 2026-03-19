@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Nutrition Planner | Smart Wellness</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation / Header -->
+        <nav class="navbar">
+            <header>
+                <div class="logo">
+                    <span class="icon" aria-hidden="true">🥗</span>
+                    <h1>AI Nutrition Planner</h1>
+                </div>
+                <p>Your intelligent companion for personalized dietary success</p>
+            </header>
+        </nav>
+
+        <main>
+            <div class="dashboard-grid">
+                <!-- Phase 1: Identity -->
+                <section class="user-card card" aria-labelledby="user-section-title">
+                    <div id="user-setup">
+                        <h2 id="user-section-title"><span>👤</span> Create Your Profile</h2>
+                        <form id="registration-form">
+                            <div class="form-group">
+                                <label for="reg-name">Full Name</label>
+                                <input type="text" id="reg-name" placeholder="Enter your name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-email">Email Address</label>
+                                <input type="email" id="reg-email" placeholder="name@example.com" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="reg-password">Password</label>
+                                <input type="password" id="reg-password" placeholder="Min. 8 characters" required minlength="8">
+                            </div>
+                            <button type="submit" id="register-btn">Activate Dashboard</button>
+                        </form>
+                    </div>
+
+                    <div id="user-profile" class="hidden">
+                        <h2><span>👋</span> Welcome back, <span id="display-name">User</span>!</h2>
+                        <div class="user-details-box">
+                            <p class="user-info">Email: <span id="display-email"></span></p>
+                            <p class="user-info">Member ID: <code id="display-id"></code></p>
+                        </div>
+                        <button id="change-user-btn" class="secondary-btn">Sign Out</button>
+                    </div>
+                </section>
+
+                <!-- Phase 2: Health Analysis -->
+                <section class="form-card card hidden" id="health-profile-section" aria-labelledby="health-section-title">
+                    <h2 id="health-section-title"><span>📊</span> Biometric Data</h2>
+                    <form id="nutrition-form">
+                        <input type="hidden" id="userId">
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="age">Age (Years)</label>
+                                <input type="number" id="age" placeholder="25" required min="1" max="120">
+                            </div>
+                            <div class="form-group">
+                                <label for="gender">Sex Assigned at Birth</label>
+                                <select id="gender" required>
+                                    <option value="" disabled selected>Select sex</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="height">Height (cm)</label>
+                                <input type="number" id="height" placeholder="175" required min="50" max="250">
+                            </div>
+                            <div class="form-group">
+                                <label for="weight">Weight (kg)</label>
+                                <input type="number" id="weight" placeholder="70" required min="20" max="300">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="activity">Physical Activity Level</label>
+                            <select id="activity" required>
+                                <option value="sedentary">Sedentary (Minimal movement)</option>
+                                <option value="light">Lightly Active (1-3 days/week)</option>
+                                <option value="moderate" selected>Moderately Active (3-5 days/week)</option>
+                                <option value="active">Highly Active (6-7 days/week)</option>
+                                <option value="very_active">Professional Athlete (Heavy daily)</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="goal">Primary Health Objective</label>
+                            <select id="goal" required>
+                                <option value="weight_loss">Caloric Deficit (Weight Loss)</option>
+                                <option value="muscle_gain">Hypertrophy (Muscle Gain)</option>
+                                <option value="maintenance">Sustenance (Maintenance)</option>
+                                <option value="general_health" selected>Longevity (General Health)</option>
+                            </select>
+                        </div>
+
+                        <button type="submit" id="generate-btn">
+                            <span class="btn-text">Generate AI Meal Strategy</span>
+                            <span class="loader hidden"></span>
+                        </button>
+                    </form>
+                </section>
+
+                <!-- Phase 3: AI Recommendations -->
+                <section class="results-container hidden" id="results-section">
+                    <div class="results-grid">
+                        <section class="chart-card card">
+                            <h2><span>📉</span> Target Macronutrients</h2>
+                            <div class="chart-wrapper">
+                                <canvas id="macroChart"></canvas>
+                            </div>
+                            <div class="chart-summary">
+                                <div class="summary-item">
+                                    <span class="label">Total Daily Energy Expenditure (TDEE) Target</span>
+                                    <span class="value"><span id="daily-calories">0</span> <small style="font-size: 1rem; color: var(--text-muted);">kcal/day</small></span>
+                                </div>
+                            </div>
+                        </section>
+
+                        <section class="meal-plan-card card">
+                            <h2 id="plan-title">Optimal Weekly Strategy</h2>
+                            <div id="meals-list" class="meals-list">
+                                <!-- Populated via script.js -->
+                            </div>
+                        </section>
+                    </div>
+                </section>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer style="text-align: center; margin-top: 3rem; color: var(--text-muted); font-size: 0.9rem;">
+            <p>&copy; 2026 Smart Wellness AI. All strategy generated by Groq Mixtral.</p>
+        </footer>
+    </div>
+
+    <!-- Application Logic -->
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Todo App</title>
+</head>
+<body>
+    <input type="text" placeholder="Enter the Task" id="input">
+    <button id="add">Submit</button>
+    <ul id="ul">
+
+    </ul>
+    
+</body>
+<script>
+    let input=document.getElementById("input");
+    let add_btn=document.getElementById("add");
+    const ul=document.getElementById("ul");
+    add_btn.addEventListener('click',()=>{
+        const task=input.value;
+        const li=document.createElement("li");
+        const btn=document.createElement("button");
+        btn.innerText="X";
+        li.innerText=task;
+        // li.append(task); 
+        li.append(btn);
+        ul.appendChild(li);
+        li.addEventListener('click',()=>{
+            li.remove();
+        })
+    })
+</script>
+</html>

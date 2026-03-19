@@ -1,0 +1,12 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+.grid-container{
+    width:240px;
+    margin:auto;
+    display:grid;
+    grid-template-columns: repeat(3,100px);
+    gap:5px;
+}

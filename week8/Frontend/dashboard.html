@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+
+    <div class="sidebar-logo">
+      <!-- paste your SVG here -->
+    </div>
+
+    <nav>
+      <a href="#" class="nav-item active" data-page="dashboard">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+          <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+        </svg>
+        Dashboard
+      </a>
+      <a href="#" class="nav-item" data-page="inventory">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+        </svg>
+        Inventory
+      </a>
+      <a href="#" class="nav-item" data-page="alerts">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+          <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+        </svg>
+        Alerts
+      </a>
+      <a href="#" class="nav-item" data-page="complaints">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Complaints
+      </a>
+      <a href="#" class="nav-item" data-page="reports">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        Reports
+      </a>
+      <a href="#" class="nav-item" data-page="employees">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+          <circle cx="9" cy="7" r="4"/>
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+          <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+        </svg>
+        Employees
+      </a>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <a href="login.html" class="nav-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+        Log out
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- Main -->
+  <main class="main">
+
+    <!-- Topbar -->
+    <header class="topbar">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" placeholder="Search..." />
+      </div>
+      <div class="topbar-right">
+        <button class="icon-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <div class="user-chip">
+          <div class="user-avatar">JD</div>
+          <span>John Doe</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- Dashboard Page -->
+    <div class="page active" id="page-dashboard">
+      <div class="content">
+
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <span class="date-text" id="today-date"></span>
+        </div>
+
+        <!-- Stat cards -->
+        <div class="stat-cards">
+          <div class="stat-card">
+            <div class="stat-icon blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">3,842</div>
+              <div class="stat-label">Total Items</div>
+              <div class="stat-sub green">↑ 8% vs last month</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">23</div>
+              <div class="stat-label">Low Stock Alerts</div>
+              <div class="stat-sub red">↑ 3 new today</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">29</div>
+              <div class="stat-label">Total Requests</div>
+              <div class="stat-sub green">↑ 12% this week</div>
+            </div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon purple">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </div>
+            <div>
+              <div class="stat-value">5</div>
+              <div class="stat-label">Employees Active</div>
+              <div class="stat-sub muted">No change</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chart cards (empty for now) -->
+        <div class="chart-row">
+          <div class="chart-card">
+            <div class="card-title">Device Activity Overview</div>
+            <!-- chart goes here -->
+          </div>
+          <div class="chart-card">
+            <div class="card-title">Status Overview</div>
+            <!-- chart goes here -->
+          </div>
+        </div>
+
+        <!-- Bottom cards -->
+        <div class="bottom-row">
+
+          <div class="bottom-card">
+            <div class="bottom-card-header">
+              <span class="card-title">Recent Activities</span>
+              <a href="#" class="view-all">View all</a>
+            </div>
+            <ul class="activity-list">
+              <li>
+                <span class="dot blue"></span>
+                <div>
+                  <div class="act-title">Item Transferred — Laptop #023</div>
+                  <!-- <div class="act-time">Today, 9:45am</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot orange"></span>
+                <div>
+                  <div class="act-title">Alert — Low stock on Cables</div>
+                  <!-- <div class="act-time">Today, 8:30am</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot green"></span>
+                <div>
+                  <div class="act-title">Request #LO-442 Approved</div>
+                  <!-- <div class="act-time">Yesterday, 4:12pm</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot purple"></span>
+                <div>
+                  <div class="act-title">Employee ID Integration Setup</div>
+                  <!-- <div class="act-time">Yesterday, 2:00pm</div> -->
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bottom-card">
+            <div class="bottom-card-header">
+              <span class="card-title">Recent Updates</span>
+              <a href="#" class="view-all">View all</a>
+            </div>
+            <ul class="activity-list">
+              <li>
+                <span class="dot blue"></span>
+                <div>
+                  <div class="act-title"> Coffee Machine added</div>
+                  <!-- <div class="act-tme">Today, 10:00am</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot green"></span>
+                <div>
+                  <div class="act-title">Security Camera Replaced</div>
+                  <!-- <div class="act-time">Today, 9:10am</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot orange"></span>
+                <div>
+                  <div class="act-title">Projector Maintenance Done</div>
+                  <!-- <div class="act-time">Yesterday, 3:30pm</div> -->
+                </div>
+              </li>
+              <li>
+                <span class="dot red"></span>
+                <div>
+                  <div class="act-title">Damaged Laptop Removed</div>
+                  <!-- <div class="act-time">Yesterday, 1:00pm</div> -->
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="bottom-card">
+            <div class="bottom-card-header">
+              <span class="card-title">Branch Overview</span>
+            </div>
+            <ul class="branch-list">
+              <li>
+                <span class="branch-name">Main Office</span>
+                <!-- <div class="bar-wrap"><div class="bar blue" style="width: 82%"></div></div>
+                <span class="branch-pct">82%</span> -->
+              </li>
+              <li>
+                <span class="branch-name">Warehouse A</span>
+                <!-- <div class="bar-wrap"><div class="bar orange" style="width: 61%"></div></div> -->
+                <!-- <span class="branch-pct">61%</span> -->
+              </li>
+              <li>
+                <span class="branch-name">Branch East</span>
+                <!-- <div class="bar-wrap"><div class="bar green" style="width: 45%"></div></div>
+                <span class="branch-pct">45%</span> -->
+              </li>
+              <li>
+                <span class="branch-name">Branch West</span>
+                <!-- <div class="bar-wrap"><div class="bar red" style="width: 30%"></div></div>
+                <span class="branch-pct">30%</span> -->
+              </li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Inventory Page (empty for now) -->
+    <div class="page" id="page-inventory">
+      <div class="content">
+        <div class="page-header"><h1>Inventory</h1></div>
+        <p class="coming-soon">Content coming soon...</p>
+      </div>
+    </div>
+
+    <!-- Alerts Page (empty for now) -->
+    <div class="page" id="page-alerts">
+      <div class="content">
+        <div class="page-header"><h1>Alerts</h1></div>
+        <p class="coming-soon">Content coming soon...</p>
+      </div>
+    </div>
+
+    <!-- Complaints Page (empty for now) -->
+    <div class="page" id="page-complaints">
+      <div class="content">
+        <div class="page-header"><h1>Complaints</h1></div>
+        <p class="coming-soon">Content coming soon...</p>
+      </div>
+    </div>
+
+    <!-- Reports Page (empty for now) -->
+    <div class="page" id="page-reports">
+      <div class="content">
+        <div class="page-header"><h1>Reports</h1></div>
+        <p class="coming-soon">Content coming soon...</p>
+      </div>
+    </div>
+
+    <!-- Employees Page (empty for now) -->
+    <div class="page" id="page-employees">
+      <div class="content">
+        <div class="page-header"><h1>Employees</h1></div>
+        <p class="coming-soon">Content coming soon...</p>
+      </div>
+    </div>
+
+  </main>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

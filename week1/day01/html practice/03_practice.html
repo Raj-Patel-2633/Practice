@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice Form 1</title>
+</head>
+<body>
+    <h1>Welcome to Survey Form</h1>
+    <p>Please enter your details below</p>
+    <form action="" id="form1">
+        <label for="fname" >First Name</label>
+        <input type="text" name="fname" size="20" required><br>
+        <label for="lname">Last  Name</label>
+        <input type="text" name="lname" id="form1"><br>
+        <label for="age">Please enter your age</label>
+        <input type="number" id="form1" min="0" max="100"><br>
+        <label for="gender">Choose your gender</label> <br>
+        <input type="text" name="Gender" list="data-list" placeholder="Open this to select your gender">
+        <datalist id="data-list">
+            <option value="Male"></option>
+            <option value="Female"></option>
+            <option value="Choose not to reveal"></option>
+        </datalist> <br>
+        <label for="address">Enter your address</label> 
+        <input type="text" name="address"> <br>
+
+        <label for="email">Please enter your email</label><br>
+        <input type="email" name="email_id"> <br>
+        
+        <label for="Phone number">Contact Number</label><br>
+        <input type="tel" name="Phone number"> <br>
+
+        <label for="date"> Select the date for meeting</label> <br>
+        <input type="date" name="date" placeholder="Date of visit"> <br>
+
+
+        <label for="time">Your prefered time for meeting</label> <br>
+        <input type="time" name="time" placeholder="prefered Time slot"> <br>
+
+        <label for="budget">What is your budget</label> <br>
+        <input type="range"min="10" max="100"> <br>
+        <input type="submit" value="Submit Me">
+    </form>
+    
+    
+</body>
+</html>

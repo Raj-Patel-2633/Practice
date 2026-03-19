@@ -1,0 +1,49 @@
+nav.navbar.navbar-expand-lg.navbar-dark.bg-dark
+  .container
+    a.navbar-brand(href='/')
+      span.app-brand AI Task App
+    button.navbar-toggler(type='button', data-bs-toggle='collapse', data-bs-target='#navbarColor01', aria-controls='navbarColor01', aria-expanded='false', aria-label='Toggle navigation')
+      span.navbar-toggler-icon
+    #navbarColor01.collapse.navbar-collapse
+      ul.navbar-nav.me-auto.mb-2.mb-lg-0
+        li.nav-item
+          a.nav-link(class=title === 'Home' ? 'active' : '', href='/') Home
+        li.nav-item
+          a.nav-link(class=title === 'AI Examples' ? 'active' : '', href='/ai') AI Examples
+        li.nav-item
+          a.nav-link(class=title === 'API Examples' ? 'active' : '', href='/api') API Examples
+        li.nav-item
+          a.nav-link(class=title === 'Contact' ? 'active' : '', href='/contact') Contact
+
+      form.d-flex
+        if !user
+          a.btn.btn-outline-light.me-2(href='/login') Login
+          a.btn.btn-primary(href='/signup') Create Account
+        else
+          a.btn.btn-primary.me-2(href='/account') My Account
+          a.btn.btn-outline-danger(href='/logout') Sign out
+
+  style.
+    .app-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 650;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      color: rgba(249, 250, 251, 0.95);
+      transition: transform 160ms ease, opacity 160ms ease;
+    }
+    .app-brand::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f97316, #a855f7 55%, #38bdf8);
+      box-shadow: 0 0 18px rgba(56, 189, 248, 0.55);
+    }
+    a.navbar-brand:hover .app-brand {
+      transform: translateY(-1px);
+      opacity: 1;
+    }

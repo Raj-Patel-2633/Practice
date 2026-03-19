@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment 1 Day 03</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+     <header>
+        <div class="top-logo">
+            <img src="Logo.png" id="logo" alt="My Logo">
+            <h1>Ghumo Duniya - Your Travel Partner  </h1>
+        </div> 
+     </header>
+    <nav>
+            <li>
+                <a href="#first">Home</a>
+            </li>
+            <li>
+                <a href="#second">Our Trips</a>
+            </li>
+            <li>
+                <a href="#third">Bookings</a>
+            </li>
+            <li>
+                <a href="#fourth">Contact Us</a>
+            </li>
+            <li>
+                <button class="navbtns">Sign In</button>
+            </li>
+    </nav>
+    <main>
+        <section class="home" id="first">
+            <img src="Main.jpg" alt="Main Image" id="mainimg"> 
+            <div id="homecontent">
+            <h2 class="AboutHeader">  Dekho Duniya with Ghumo Duniya</h2>
+            <div id="abouthome">
+                <img src="Scuba.jpg" alt="main content" id="homeimage">
+                <p id="Maincontent">Lorem ipsum dolor sit amet consectetur adipisicing elit. Facilis sed, suscipit unde asperiores voluptate nemo magnam facere perspiciatis enim. Quo, provident distinctio blanditiis facere, repellendus minus aliquid molestiae nobis est quaerat, dolor tenetur! Minus ipsa maiores numquam reprehenderit est voluptatum, maxime nemo dolores commodi explicabo eaque error dolor quaerat enim.</p>
+              
+            </div>
+            </div>
+            
+        </section>
+        <section class="OurTrips" id="second">
+            <h2 id="triphead">Our Trips</h2>
+            <div class="destinations">
+                <div class="trips">
+                    <img src="Manali.jpg" alt="Manali">
+                    <h2 class="places">Manali</h2>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+                <div class="trips">
+                    <img src="Goa.jpg" alt="Goa">
+                    <h2 class="places">Goa</h2>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+                <div class="trips">
+                    <img src="Meghalaya.jpg" alt="Meghalaya">
+                    <h2 class="places">Meghalaya</h2>
+                    <p>Lorem ipsum dolor sit amet.</p>
+                </div>
+            </div>
+        </section>
+        <section class="Bookings" id="third">
+        <h2 id="BookingHeader"> Interested in Trips?</h2>
+        <h3 id="Bookingtext"> Fill out the details and our team will reach out to you</h3>
+        <form action="">
+            <label for="Name" class="labels">Name</label>
+            <input type="text" placeholder="Enter the name" required class="userinput">
+
+            <label for="email" class="labels">Email</label>
+            <input type="email" placeholder="Enter your email" required class="userinput">
+
+            <label for="Contact" class="labels">Contact Number</label>
+            <input type="tel" placeholder="Enter your contact" class="userinput">
+
+            <label for="Days" class="labels">Preferable Days</label>
+            <input type="number" name="Days" min="3"max="20" class="userinput">
+            <button id="submitbtn">Submit </button>
+        </form>
+        </section>
+        <section class="ContactUs" id="fourth">
+            <h1 id="contacthead">Contact Us </h1>
+            <h2 id="contacttext">You can reach out to us on our social handles or can make a call. Our Team would help you contact out</h2>
+            <div class="SocialHandles">
+                <div class="Handles">
+                    <img src="Insta.jpg" alt="IG Logo" class="handleimg">
+                    <a href="" class="logolinks">Instagram Handle</a>
+                </div>
+                <div class="Handles">
+                    <img src="gmail.png" alt="Email Logo" class="handleimg">
+                    <a href="" class="logolinks">Email ID</a>
+                </div>
+                <div class="Handles">
+                    <img src="PhoneCall.png" alt="Phone Logo" class="handleimg">
+                    <a href="" class="logolinks">Phone Number</a>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

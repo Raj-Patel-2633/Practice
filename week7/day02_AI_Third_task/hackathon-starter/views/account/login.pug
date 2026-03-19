@@ -1,0 +1,111 @@
+extends ../layout
+
+block content
+  .auth-page
+    .auth-card
+      .auth-card-header
+        h3.auth-title Sign in
+        p.auth-subtitle
+          | Secure access with email, passwordless links, or modern passkeys.
+
+      .auth-card-body
+        form(method='POST')
+          input(type='hidden', name='_csrf', value=_csrf)
+
+          .auth-form-group
+            label.auth-label(for='email') Email
+            input#email.auth-input(type='email', name='email', placeholder='you@example.com', autofocus, autocomplete='email', required)
+
+          .auth-checkbox-row
+            input#loginByEmailLink(type='checkbox', name='loginByEmailLink')
+            label.auth-checkbox-label(for='loginByEmailLink') Login via secure email link
+
+          .auth-form-group.password-group
+            label.auth-label(for='password') Password
+            input#password.auth-input(type='password', name='password', placeholder='••••••••', autocomplete='current-password', required)
+
+          .auth-actions
+            button.auth-primary-btn(type='submit')
+              i.far.fa-user.fa-sm
+              | Login
+            a.auth-link(href='/forgot') Forgot your password?
+
+          hr.auth-divider
+
+          button#biometricLogin.btn.btn-outline-dark(type='submit', formaction='/login/webauthn-start', formmethod='POST', style='display: none')
+            i.fas.fa-fingerprint.fa-sm.me-2
+            | Continue with passkey / biometrics
+
+          #biometricEmailOption.auth-checkbox-row(style='display: none')
+            input#useEmailWithBiometrics(type='checkbox', name='useEmailWithBiometrics', checked)
+            label.auth-checkbox-label(for='useEmailWithBiometrics') Use the above email for passkey / biometrics login
+
+          hr.auth-divider
+
+          .auth-social-grid
+            a.btn.btn-google.btn-social(href='/auth/google')
+              i.fab.fa-google.fa-xs
+              | Sign in with Google
+            //- Microsoft branding requirements: https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-branding-in-apps
+            a.btn.btn-microsoft.btn-social(href='/auth/microsoft')
+              svg.ms-logo(xmlns='http://www.w3.org/2000/svg', width='32', height='32', viewBox='0 0 21 21', style='margin-right: 10px; vertical-align: middle')
+                rect(x='1', y='1', width='9', height='9', fill='#f25022')
+                rect(x='1', y='11', width='9', height='9', fill='#00a4ef')
+                rect(x='11', y='1', width='9', height='9', fill='#7fba00')
+                rect(x='11', y='11', width='9', height='9', fill='#ffb900')
+              | Sign in with Microsoft
+            a.btn.btn-facebook.btn-social(href='/auth/facebook')
+              i.fab.fa-facebook-f.fa-sm
+              | Sign in with Facebook
+            a.btn.btn-twitter.btn-social(href='/auth/x')
+              i.fab.fa-x-twitter.fa-sm
+              | Sign in with X
+            a.btn.btn-linkedin.btn-social(href='/auth/linkedin')
+              i.fab.fa-linkedin-in.fa-sm
+              | Sign in with LinkedIn
+            a.btn.btn-twitch.btn-social(href='/auth/twitch')
+              i.fab.fa-twitch.fa-sm
+              | Sign in with Twitch
+            a.btn.btn-github.btn-social(href='/auth/github')
+              i.fab.fa-github.fa-sm
+              | Sign in with GitHub
+            a.btn.btn-discord.btn-social(href='/auth/discord')
+              i.fab.fa-discord
+              | Sign in with Discord
+
+  script.
+    document.getElementById('loginByEmailLink').addEventListener('change', function () {
+      const passwordGroup = document.querySelector('.password-group');
+      const passwordInput = document.getElementById('password');
+      if (this.checked) {
+        passwordGroup.style.display = 'none';
+        passwordInput.removeAttribute('required');
+      } else {
+        passwordGroup.style.display = 'flex';
+        passwordInput.setAttribute('required', '');
+      }
+    });
+
+    document.getElementById('useEmailWithBiometrics').addEventListener('change', function () {
+      const emailInput = document.getElementById('email');
+      if (this.checked) {
+        emailInput.setAttribute('required', '');
+      } else {
+        emailInput.removeAttribute('required');
+      }
+    });
+
+    // Only clear password at form submission if email link is selected
+    document.querySelector('form').addEventListener('submit', function () {
+      if (document.getElementById('loginByEmailLink').checked) {
+        document.getElementById('password').value = '';
+      }
+    });
+
+    // Only show biometric options if the browser supports WebAuthn
+    if (window.PublicKeyCredential) {
+      const biometricBtn = document.getElementById('biometricLogin');
+      const biometricEmailOption = document.getElementById('biometricEmailOption');
+      if (biometricBtn) biometricBtn.style.display = 'inline-block';
+      if (biometricEmailOption) biometricEmailOption.style.display = 'flex';
+    }

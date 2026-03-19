@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Equal Dates</title>
+</head>
+<body>
+    <input type="date" id="date1">
+    <input type="date" id="date2">
+    <button type="submit" id="button">Submit</button>
+</body>
+<script>
+    // let date1=document.getElementById("date1");
+    // let date2=document.getElementById("date2");
+    // let button=document.getElementById("button");
+    // button.addEventListener('click',()=>{
+    //     let d1=date1.value;
+    //     let d2=date2.value;
+    //     if(d1==d2){
+    //         console.log("Two dates are equal");
+    //     } else{
+    //         console.log("Two dates are not equal");
+    //     }
+    // })
+
+    let button=document.getElementById("button");
+    button.addEventListener('click',()=>{
+        let date1=new Date(document.getElementById("date1").value);
+        let date2=new Date(document.getElementById("date2").value);
+        if(date1.getTime()==date2.getTime()){
+            console.log("Two dates are equal");
+        } else{
+            console.log("Two dates are not equal");
+            }
+    });
+</script>
+</html>

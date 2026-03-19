@@ -1,0 +1,37 @@
+*{
+    margin:0;
+    padding:0;
+    // box-sizing: border-box;
+}
+.container{
+    display: grid;
+    place-items: center;
+    height: 100vh;
+    background-color: #68BA7F;
+   
+}
+.loginform{
+    display: flex;
+    background-color: #CFFFDC;
+    flex-direction: column;
+    padding: 20px;
+    border:2px solid black;
+    border-radius: 20px;
+    label{
+      padding: 10px;
+      font-size: 1.5em;
+      margin-left: 0;
+      padding-left: 0;
+    }
+    input{
+        font-size: 1.25em;
+        background-color: #e6f3e7;
+    }
+    button{
+        margin-top: 20px;
+        font-size: 1.25em;
+        padding:10px 20px;
+        background-color: #e58507;
+        border-radius: 30px;
+    }
+}

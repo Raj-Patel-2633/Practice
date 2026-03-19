@@ -1,0 +1,77 @@
+extends layout
+block head
+  //- Opengraph tags
+  meta(property='og:title', content='Hackathon Starter')
+  meta(property='og:description', content='A boilerplate for Node.js web applications.')
+  meta(property='og:type', content='website')
+  meta(property='og:url', content=siteURL)
+  meta(property='og:image', content=`${siteURL}/bootstrap-logo.svg`)
+  //- Twitter Card tags (optional but recommended)
+  meta(name='twitter:card', content='summary_large_image')
+  meta(name='twitter:title', content='Hackathon Starter')
+  meta(name='twitter:description', content='A boilerplate for Node.js web applications.')
+  meta(name='twitter:image', content=`${siteURL}/bootstrap-logo.svg`)
+
+block content
+  .hero
+    .hero-copy
+      span.hero-copy-eyebrow
+        span.hero-copy-eyebrow-dot
+        | Node.js launchpad for modern apps
+      h1.hero-title
+        | Ship ideas
+        span  ridiculously fast
+      p.hero-subtitle
+        | Hackathon Starter gives you authentication, API integrations, and sensible defaults so you can focus on the product—not the boilerplate.
+
+      .hero-cta
+        a.btn-primary-cta(href='/signup')
+          span Get started in minutes
+        a.btn-secondary-ghost(href='/login')
+          span Already have an account?
+
+      .hero-meta
+        .hero-meta-pill
+          span •&nbsp;Auth, OAuth, APIs, AI
+        span Trusted starter for hackathons, prototypes, and production-ready experiments.
+
+    .hero-grid
+      .hero-card
+        .hero-card-header
+          .hero-card-badge QUICK START STACK
+          .hero-card-tag Node.js · Express · OAuth
+
+        .hero-card-metrics
+          .hero-metric
+            .hero-metric-label Auth flows
+            .hero-metric-value Email, OAuth, passkeys
+          .hero-metric
+            .hero-metric-label Integrations
+            .hero-metric-value APIs, AI, payments
+
+        .hero-badge-strip
+          span.hero-badge Session & token auth
+          span.hero-badge Social logins
+          span.hero-badge AI + RAG templates
+
+  .feature-grid
+    .feature-card
+      .feature-card-icon
+        i.far.fa-bolt
+      h3.feature-card-title Ready in minutes
+      p.feature-card-body
+        | Clone, configure environment variables, and go. All the plumbing for a modern Node.js web app is in place.
+
+    .feature-card
+      .feature-card-icon
+        i.far.fa-shield-check
+      h3.feature-card-title Production-minded security
+      p.feature-card-body
+        | Battle‑tested auth flows, CSRF protection, secure session handling, and sensible defaults from day one.
+
+    .feature-card
+      .feature-card-icon
+        i.far.fa-grid-2
+      h3.feature-card-title API & AI playground
+      p.feature-card-body
+        | Explore examples for popular APIs and AI use‑cases so you can plug in the services your product needs.

@@ -1,0 +1,53 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+
+.maincontainer{
+    display: grid;
+    place-items: center;
+    height:100vh;
+}
+.innercontainer{
+    display:grid;
+    grid-template-columns: repeat(4,100px);
+    border:2px solid;  
+}
+input{
+    margin: 10px 5px;
+    border:5px solid;
+    grid-column-start: 1;
+    grid-column-end: 5;
+    font-size: 2em;
+}
+button{
+    font-size: 2em;
+    margin:10px;
+}
+#add{
+    grid-column-start: 4;
+    grid-column-end:5;
+    grid-row-start: 2;  
+    grid-row-end:5;
+}
+#decimal{
+    grid-row-start: 5;  
+    grid-row-end:6;
+}
+#equals{
+    grid-row-start: 5;
+    grid-row-end:7;
+    grid-column-start:4;
+    grid-column-end: 5;
+}
+#ac{
+    grid-column-start: 1;
+    grid-column-end: 2;
+    grid-row-start: 6;
+    grid-row-end: 7;
+}
+.display{
+    text-align: right;
+}
+

@@ -1,0 +1,297 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing: border-box;
+}
+body{
+    background-color:#f4f7f6;
+    font-family:'Segoe UI', Tahoma, sans-serif ;
+    color:#2d3436;
+}
+
+header{
+    background-color: #1A374D;
+    position: sticky;
+    top:0;
+    z-index:1000;
+}
+.top-logo{
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    padding:10px 5%;
+}
+h1{
+    margin-left:5%;
+    text-align: center;
+    color: #ffffff;
+}
+#logo{
+    width:60px;
+    height:60px;
+}
+nav{
+    display:flex;
+    padding: 5px;
+    justify-content: space-around;
+    align-items: center;
+    background-color: #ffffff;
+    box-shadow: 0 2px 10px;
+    height:100%;
+    padding:10px;
+}
+li{
+    list-style-type: none;
+    display: inline-block;
+    margin-right: 20px;
+    
+}
+a{
+    text-decoration: none;
+    font-size: 1.2rem;
+    color: #406882;
+    font-weight: 600;
+    transition: 0.3s;
+}
+a:hover{
+    color:#FF6B68;
+    font-size:1.6rem;
+    padding-bottom:5px;
+}
+#mainimg{
+    height:80vh;
+    width: 100%;
+    object-fit: cover;
+}
+#homecontent{
+    display:flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+.destinations{
+    display: flex;
+    justify-content: center;
+    gap:4rem;
+    flex-wrap:wrap;
+}
+#triphead{
+    text-align: center;
+    margin-top: 50px;
+    padding:20px;
+    margin-bottom: 30px;
+    font-size: 3rem;
+}
+#BookingHeader{
+    text-align: center;
+    font-size:3rem;
+    margin-bottom: 30px;
+}
+#Bookingtext{
+    text-align: center;
+    font-size:1.5rem;
+    margin-bottom: 20px;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    max-width:400px;
+    justify-content: center;
+    margin:0 auto;
+    background: #ffffff;
+    padding:30px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+}
+#contacthead{
+    margin:auto;
+    font-size: 3rem;
+    color:black;
+     margin-bottom: 30px;
+}
+#contacttext{ 
+    text-align: center;
+     margin-bottom: 30px;
+   
+}
+.SocialHandles{
+    display: flex;
+    justify-content:space-around;
+    margin-bottom:20px;
+}
+.Handles{
+    display:flex;
+    flex-direction: column;
+}
+.logolinks{
+    color:black;
+}
+.AboutHeader{
+    margin-top: 30px;
+    margin-bottom: 50px;
+    font-size: 3rem;
+}
+#abouthome{
+    display:flex;
+    box-sizing: border-box;
+    padding:30px;
+    background: #ffffff;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 20px;
+    max-width:1000px;
+    margin-bottom: 50px;
+    height:70%;
+}
+#homeimage{
+    width: 400px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 20px;
+    height: auto;
+}
+#Maincontent{
+    margin-top: 10px;
+    margin-right: 5px;
+    font-size:20px;
+}
+.trips{
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    border-radius: 10px;
+}
+
+.trips img{
+    width:300px;
+    height:300px;
+    display:block;
+    object-fit: cover;
+}
+
+.places{
+    text-align: center;
+    padding: 15px 0;
+    font-size:25px;
+    color: #1A374D;
+}
+.trips p{
+    text-align: center;
+}
+
+.OurTrips{
+    margin-bottom: 50px;
+}
+.Bookings{
+    margin-top:100px;
+}
+.labels{
+    font-size:20px;
+    padding-top:10px;
+    padding-left:4px;
+    padding-bottom:5px;
+}
+.userinput{
+    font-size:15px;
+    padding:12px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+#submitbtn{
+    margin-top:20px;
+    background-color: #FF6B6B;
+    color: #ffffff;
+    font-size: 20px;
+    border:2px solid grey;
+    padding: 10px 30px;
+    border:none;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    cursor:pointer;
+    transition:0.3s;
+}
+#submitbtn:hover{
+    background-color: #177317;
+     transform: scale(1.1);
+     font-size:1.2rem;
+
+}
+.ContactUs{
+    margin-top:50px;
+    margin-bottom:50px;
+}
+.logolinks{
+    font-size:20px;
+}
+.handleimg{
+    max-height:30px;
+}
+.navbtns{   
+    text-decoration: none;
+    padding: 10px 20px;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    cursor:pointer;
+    border:none;
+    background-color: #FF6B68;
+    color: #ffffff;
+    font-weight: 600;
+    transition: 0.3s;
+}
+.navbtns:hover{
+     background-color: #177317;
+     transform: scale(1.1);
+     font-size:1.2rem;
+}
+
+.Handles img{
+    margin-bottom:30px;
+    width:50px;
+    height:200px;
+}
+.Handles{
+    display:flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+@media screen and (max-width:1024px){
+    #abouthome{
+        flex-direction: column;
+        width:90%;
+        margin:auto;
+    }
+    #homeimage{
+        width:100%;
+        margin-right:0;
+        margin-bottom: 20px;
+    }
+    .trips{
+        width: auto;
+    }
+    
+} 
+
+
+@media screen  and (max-width:600px) {
+    nav{
+    flex-direction: column;
+    gap:15px;
+    }
+    h1{
+        margin-left: 0;
+        font-size: 1.5rem;
+    }
+    #mainimg{
+        height: 40vh;
+    }
+    .trips{
+        width:95%;
+
+    }
+    .SocialHandles{
+        flex-direction: column;
+        align-items: center;
+        gap:20px;
+    }
+}

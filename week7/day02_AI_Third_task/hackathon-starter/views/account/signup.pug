@@ -1,0 +1,51 @@
+extends ../layout
+
+block content
+  .auth-page
+    .auth-card
+      .auth-card-header
+        h3.auth-title Create your account
+        p.auth-subtitle
+          | Use a password or choose passwordless signup via email.
+
+      .auth-card-body
+        form#signup-form(method='POST')
+          input(type='hidden', name='_csrf', value=_csrf)
+
+          .auth-form-group
+            label.auth-label(for='email') Email
+            input#email.auth-input(type='email', name='email', placeholder='you@example.com', autofocus, autocomplete='email', required)
+
+          .auth-checkbox-row
+            input#passwordless(type='checkbox', name='passwordless')
+            label.auth-checkbox-label(for='passwordless') Passwordless signup (login via email link)
+
+          #password-fields
+            .auth-form-group
+              label.auth-label(for='password') Password
+              input#password.auth-input(type='password', name='password', placeholder='Create a password', autocomplete='new-password', minlength='8', required)
+
+            .auth-form-group
+              label.auth-label(for='confirmPassword') Confirm Password
+              input#confirmPassword.auth-input(type='password', name='confirmPassword', placeholder='Confirm password', autocomplete='new-password', minlength='8', required)
+
+          .auth-actions
+            button.auth-primary-btn(type='submit')
+              i.fas.fa-user-plus.fa-sm
+              | Signup
+            a.auth-link(href='/login') Already have an account?
+
+  //- Handle checkbox toggle
+  script.
+    document.getElementById('passwordless').addEventListener('change', function () {
+      const passwordFields = document.getElementById('password-fields');
+      const passwordInputs = passwordFields.querySelectorAll('input');
+
+      if (this.checked) {
+        passwordFields.style.display = 'none';
+        passwordInputs.forEach((input) => input.removeAttribute('required'));
+      } else {
+        passwordFields.style.display = 'block';
+        passwordInputs.forEach((input) => input.setAttribute('required', ''));
+      }
+    });

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width:500px;
+            height:500px;
+            border:2px solid black;
+        }
+    </style>
+</head>
+<body>
+    <button>Click Me</button>
+    <div>
+        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Voluptas, assumenda consectetur libero veniam sapiente quas sit ad. Magnam cum, expedita fugiat, ipsa laboriosam nulla a nobis libero esse eius et aspernatur! Officiis dignissimos quae ipsam repudiandae ex ut voluptatibus dicta magnam quo, cumque autem tempore, provident omnis a iusto rem.</p>
+    </div>
+    <script>
+        let btn=document.querySelector("button")
+        let div=document.querySelector("div");
+        let p=document.querySelector("p");
+        btn.addEventListener('click',()=>{
+            p.remove();
+            let l1=document.createElement("li");
+            l1.textContent="Hi there! COnverted into List"
+            div.append(l1);
+            div.style.color="blue";
+            div.style.backgroundColor="red";
+            div.style.border="2px solid black";
+        })
+    </script>
+</body>
+</html>

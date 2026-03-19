@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Two User</title>
+</head>
+<body>
+    <button id="btn">Take Input</button>
+</body>
+<script>
+    let btn=document.getElementById("btn");
+    let body=document.querySelector("body");
+    btn.addEventListener('click',()=>{
+        let num1=prompt("Enter number 1");
+        let num2=prompt("Enter number 2");
+        let result=Math.pow(num1,num2);
+        body.textContent=result;
+    })
+</script>
+</html>

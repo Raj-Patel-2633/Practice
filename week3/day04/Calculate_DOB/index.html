@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculate Date of Birth</title>
+</head>
+<body>
+    <input type="date" id="dob">
+    <button id="btn">Calculate Age</button>
+    <p>Age is: <span id="age_display"></span></p>
+</body>
+<script>
+    const button=document.getElementById("btn");
+    // button.addEventListener('click',()=>{
+    //     const birth_date=new Date(document.getElementById("dob").value);
+    //     const curr_date=new Date();
+    //     const age_in_ms=curr_date-birth_date;
+    //     const age_in_year=Math.floor(age_in_ms/(1000*60*60*365*24));
+    //     console.log(age_in_year)
+    // })
+
+    button.addEventListener('click',()=>{
+        const birth_date=new Date(document.getElementById("dob").value);
+        const curr_date=new Date();
+        const age_in_year=curr_date.getFullYear()-birth_date.getFullYear();
+        const age_in_month=curr_date.getMonth()-birth_date.getMonth();
+        const age_in_day=curr_date.getDay()-birth_date.getDay();
+
+        if(age_in_days<0){
+            age_in_month--;
+            const last_day_of_month=new Date(curr_date.getFullYear(),curr_date.getMonth(),0).getDate();
+            age_in_day+=last_day_of_month;
+        }
+        if(age_in_month<0){
+            years--;
+            month+=12
+        }
+    })
+</script>
+</html>

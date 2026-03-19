@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Management System</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+
+<body>
+
+  <div class="logo"></div>
+
+  <div class="page">
+
+    <!-- LOGIN -->
+    <div class="card" id="screen1">
+
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+          <circle cx="12" cy="7" r="4" />
+        </svg>
+      </div>
+
+      <h2>Login to your account</h2>
+      <p>Enter your details to login.</p>
+
+      <hr>
+
+      <label>Email address</label>
+
+      <div class="input-wrap">
+
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <polyline points="2,4 12,13 22,4" />
+          </svg>
+        </span>
+
+        <input type="email" placeholder="Enter your email">
+
+      </div>
+
+      <label>Password</label>
+
+      <div class="input-wrap">
+
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="3" y="11" width="18" height="11" rx="2" />
+            <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+          </svg>
+        </span>
+
+        <input type="password" id="pw" placeholder="••••••••••">
+
+        <button class="eye" data-target="pw">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8" />
+            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </svg>
+        </button>
+
+      </div>
+
+      <div class="row">
+
+        <label class="checkbox-wrap">
+          <input type="checkbox"> Keep me logged in
+        </label>
+
+        <a href="#" class="goto" data-screen="screen2">Forgot password?</a>
+
+      </div>
+
+      <button class="btn">Login</button>
+
+      <p class="bottom-text">
+        Don't have an account?
+        <a href="signup.html">Sign up</a>
+      </p>
+
+    </div>
+
+
+    <!-- FORGOT PASSWORD -->
+    <div class="card hidden" id="screen2">
+
+      <div class="avatar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+          <rect x="3" y="11" width="18" height="11" rx="2" />
+          <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+        </svg>
+      </div>
+
+      <h2>Forgot Password?</h2>
+      <p>Enter your email to reset your password.</p>
+
+      <hr>
+
+      <label>Email Address</label>
+
+      <div class="input-wrap">
+
+        <span class="icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <rect x="2" y="4" width="20" height="16" rx="2" />
+            <polyline points="2,4 12,13 22,4" />
+          </svg>
+        </span>
+
+        <input type="email" placeholder="Enter your email">
+
+      </div>
+
+      <button class="btn goto" data-screen="screen3">Send OTP</button>
+
+      <div class="center">
+        <button class="back goto" data-screen="screen1">← Back</button>
+      </div>
+
+    </div>
+
+
+    <!-- OTP -->
+    <div class="card hidden" id="screen3">
+
+      <h2>Email verification Code</h2>
+      <p>Enter the 4-digit code sent to your email.</p>
+
+      <hr>
+
+      <div class="otp-group">
+        <input class="otp-box" type="text" maxlength="1">
+        <input class="otp-box" type="text" maxlength="1">
+        <input class="otp-box" type="text" maxlength="1">
+        <input class="otp-box" type="text" maxlength="1">
+      </div>
+
+      <button class="btn goto" data-screen="screen4">Submit Code</button>
+
+      <p class="bottom-text">Didn't receive the code?</p>
+
+      <div class="center">
+        <button class="back goto" data-screen="screen2">← Back</button>
+      </div>
+
+    </div>
+
+
+    <!-- RESET PASSWORD -->
+    <div class="card hidden" id="screen4">
+
+      <h2>Reset Password</h2>
+      <p>Enter new password.</p>
+
+      <hr>
+
+      <label>New Password</label>
+
+      <div class="input-wrap">
+        <input type="password" id="npw">
+        <button class="eye" data-target="npw"></button>
+      </div>
+
+      <label>Repeat Password</label>
+
+      <div class="input-wrap">
+        <input type="password" id="rpw">
+        <button class="eye" data-target="rpw"></button>
+      </div>
+
+      <button class="btn">Reset Password</button>
+
+      <div class="center">
+        <button class="back goto" data-screen="screen3">← Back</button>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="login.js"></script>
+
+</body>
+</html>

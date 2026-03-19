@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajax Practice</title>
+</head>
+<body>
+    <h1>Hello. This is Ajax Practice</h1>
+    <button id="btn">Click Me</button>
+    <div id="div1"></div>
+</body>
+<script>
+    let btn=document.getElementById("btn");
+    btn.addEventListener('click',()=>{
+    console.log("Button CLicked")
+    let http_req=new XMLHttpRequest();
+    http_req.onreadystatechange=function(){
+        if(http_req.readyState==4 && http_req.status==200){
+            document.getElementById("div1").innerHTML=http_req.responseText;
+        }
+    };
+     http_req.open("GET","https://jsonplaceholder.typicode.com/users",true);
+     http_req.send();
+    }) 
+    
+</script>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multiply_and_Add_elements</title>
+</head>
+<body>
+    <input type="text">
+    <button id="add">Add</button>
+    <button id="result">Check Result</button>
+    <p>Sum: <span id="sum"></span></p>
+    <p>Multiplication: <span id="mul"></span></p>
+    <script>
+        let input=document.querySelector("input");
+        let add=document.getElementById("add");
+        let result=document.getElementById("result");
+        let sum=document.getElementById("sum");
+        let mul=document.getElementById("mul");
+        let arr=[];
+
+        add.addEventListener('click',()=>{
+            const input_val=Number(input.value);
+            if(input_val){
+                arr.push(input_val);
+            }
+            input.value=""
+        });
+        // console.log(arr);
+        result.addEventListener('click',()=>{
+            let sum_result=arr.reduce((accumulator,currentvalue)=>  accumulator+currentvalue);
+            let multiply_result=arr.reduce((accumulator,currentvalue)=>  accumulator*currentvalue);
+            sum.textContent=sum_result;
+            mul.textContent=multiply_result; 
+        })
+
+    </script>
+</body>
+</html>

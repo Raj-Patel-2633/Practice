@@ -1,0 +1,84 @@
+* {
+  box-sizing: border-box;
+  font-family: Verdana, Geneva, Tahoma, sans-serif sans-serif;
+}
+
+body {
+  background: #e67878;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.app {
+  background: #ffffff;
+  padding: 24px;
+  width: 320px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+}
+
+h1 {
+  margin: 0 0 16px;
+  text-align: center;
+  font-weight: 500;
+}
+
+form {
+  display: flex;
+  gap: 8px;
+}
+
+#todo-input{
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 1em;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  outline: none;
+}
+
+button {
+  padding: 8px 12px;
+  border: none;
+  background: #111;
+  color: #fff;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0 0;
+}
+
+li {
+  display: flex;
+  align-items: center;
+  font-size: 1.2em;
+  gap: 8px;
+  padding: 8px 4px;
+  border-bottom: 1px solid #eee;
+}
+
+li span {
+  flex: 1;
+}
+
+li.completed span {
+  text-decoration: line-through;
+  color: #999;
+}
+
+li button {
+  background: none;
+  border: none;
+  color: #999;
+  cursor: pointer;
+}
+.delbtn{
+    font-size: 1.2em;
+}
