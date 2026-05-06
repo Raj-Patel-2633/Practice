@@ -1,0 +1,17 @@
+{
+  "name": "practice",
+  "version": "1.0.0",
+  "description": "For learning Generative AI",
+  "license": "ISC",
+  "author": "",
+  "type": "module",
+  "main": "chat01.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "groq-sdk": "^1.1.2"
+  },
+  "devDependencies": {}
+}

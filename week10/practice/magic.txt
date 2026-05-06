@@ -1,0 +1,2 @@
+ECHO is on.
+'hey I am Gen-AI' 
